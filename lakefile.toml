@@ -1,0 +1,11 @@
+name = "Witt_n"
+version = "0.1.0"
+defaultTargets = ["Witt_n"]
+
+[[lean_lib]]
+name = "Witt_n"
+globs = ["Witt_n.+"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"

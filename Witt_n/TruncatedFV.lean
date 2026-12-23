@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026. All rights reserved.
+Copyright (c) 2026 Fei Ren. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 
 # Frobenius and Verschiebung on truncated Witt vectors
@@ -210,8 +210,8 @@ theorem truncVerschiebung_mul_truncFrobenius {R : Type*} [CommRing R]
 
 /-! ## Standard Witt-vector identities
 
-The following are the key arithmetic identities from Proposition 3.5 of `Short.tex`
-needed for the PD-structure on the Verschiebung ideal (Lemma 3.9). -/
+The following are the key arithmetic identities needed for the PD-structure on the
+Verschiebung ideal. -/
 
 namespace DRWVectorIdentities
 
@@ -221,7 +221,7 @@ private theorem nsmul_right_comm' {R : Type*} [CommRing R] (k : ℕ) (a b : R) :
 private theorem nsmul_mul_nsmul' {R : Type*} [CommRing R] (k l : ℕ) (a : R) :
     k • (l • a) = (k * l) • a := by simp only [nsmul_eq_mul]; ring_nf; simp [mul_comm]
 
-/-- Proposition 3.5(iv) of `Short.tex`: `V(x) · V(y) = p · V(x · y)`.
+/-- `V(x) · V(y) = p · V(x · y)`.
 
 This is the key identity relating the product of two Verschiebung elements
 to the Verschiebung of the product, via the projection formula
@@ -235,7 +235,7 @@ theorem verschiebung_mul_verschiebung {R : Type*} [CommRing R]
   rw [show x * (y * ↑p) = p • (x * y) from by ring]
   rw [map_nsmul WittVector.verschiebung p (x * y)]
 
-/-- Proposition 3.5(v) of `Short.tex`: `(Vξ)ʳ = p^{r-1} · V(ξʳ)` for `r ≥ 1`.
+/-- `(Vξ)ʳ = p^{r-1} · V(ξʳ)` for `r ≥ 1`.
 
 Proved by induction on `r` using `verschiebung_mul_verschiebung` for the step. -/
 theorem verschiebung_pow {R : Type*} [CommRing R]

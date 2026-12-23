@@ -1,5 +1,7 @@
 # Frobenius and Verschiebung on truncated Witt vectors in Lean 4
 
+[![Lean Action CI](https://github.com/LeftExact/Witt_n/actions/workflows/lean_action_ci.yml/badge.svg?branch=main)](https://github.com/LeftExact/Witt_n/actions/workflows/lean_action_ci.yml)
+
 > This is a small personal experiment, not a library. Its contents were later extended in [dRW_LZ](https://github.com/LeftExact/dRW_LZ). For a more complete treatment, see [Tau Ceti](#similar-work).
 >
 > I do **NOT** recommend forking this repository.

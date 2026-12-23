@@ -82,11 +82,14 @@ One has to show that the choice of lift does not matter after truncation.
 
 ## Similar work
 
-The code in this repository dates from 27 August 2026. The dates below say when each file was first added to its public repository.
+This project was first pushed to GitHub on 27 August 2026. The dates below say when each file was first added to its public repository.
 
-- **Mathlib** has the ring [`TruncatedWittVector`](https://github.com/leanprover-community/mathlib4/blob/master/Mathlib/RingTheory/WittVector/Truncated.lean) and its truncation maps. It has Frobenius and Verschiebung on the full Witt vectors, with the [identities](https://github.com/leanprover-community/mathlib4/blob/master/Mathlib/RingTheory/WittVector/Identities.lean) `FV = p` and `V(x · F(y)) = V(x) · y`. This repository builds on these files. As of December 2026, Mathlib's Witt vector files do not define the two operators on `TruncatedWittVector`.
-- **Tau Ceti** (3 December 2026, so not available when this experiment was written) defines the same two maps for every commutative ring, in [`Truncated/Frobenius.lean`](https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/RingTheory/WittVector/Truncated/Frobenius.lean) and [`Truncated/Verschiebung.lean`](https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/RingTheory/WittVector/Truncated/Verschiebung.lean). There `F` is a ring homomorphism and `V` an additive homomorphism. Both truncated identities above are proved, together with compatibility with restriction and base change, and iterates of `V`. The two identities on `W(R)` are in [`Frobenius/Basic.lean`](https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/RingTheory/WittVector/Frobenius/Basic.lean), since 6 December 2026. It is the better choice for further work.
-- **[ybenmeur/dieudonne](https://github.com/ybenmeur/dieudonne/tree/master/Dieudonne/WittVector/Truncated)** (May and June 2026) defines the same `V` as an additive homomorphism, and develops both operators functorially. Its Frobenius keeps the length, `Wₙ(R) → Wₙ(R)`, and is induced by the Frobenius of `R` when `p = 0` in `R`.
+**At the time of my construction, the Tau Ceti files listed below were not available, and Mathlib did not define Frobenius and Verschiebung on truncated Witt vectors.**
+The repository ybenmeur/dieudonne already contained its versions of the two maps.
+
+- **Mathlib** has the ring [`TruncatedWittVector`](https://github.com/leanprover-community/mathlib4/blob/master/Mathlib/RingTheory/WittVector/Truncated.lean) (28 June 2023) and its truncation maps. It has Frobenius and Verschiebung on the full Witt vectors (both 27 June 2023), with the [identities](https://github.com/leanprover-community/mathlib4/blob/master/Mathlib/RingTheory/WittVector/Identities.lean) `FV = p` and `V(x · F(y)) = V(x) · y` (27 June 2023). This repository builds on these files. As of 23 December 2026, Mathlib's Witt vector files do not define the two operators on `TruncatedWittVector`.
+- **Tau Ceti** (3 December 2026) defines the same two maps for every commutative ring, in [`Truncated/Frobenius.lean`](https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/RingTheory/WittVector/Truncated/Frobenius.lean) and [`Truncated/Verschiebung.lean`](https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/RingTheory/WittVector/Truncated/Verschiebung.lean). There `F` is a ring homomorphism and `V` an additive homomorphism. Both truncated identities above are proved, together with compatibility with restriction and base change, and iterates of `V`. The two identities on `W(R)` are in [`Frobenius/Basic.lean`](https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/RingTheory/WittVector/Frobenius/Basic.lean), since 6 December 2026. It is the better choice for further work.
+- **[ybenmeur/dieudonne](https://github.com/ybenmeur/dieudonne/tree/master/Dieudonne/WittVector/Truncated)** (the two maps on 8 May 2026, their identities on 5 June 2026) defines the same `V` as an additive homomorphism, and develops both operators functorially. Its Frobenius keeps the length, `Wₙ(R) → Wₙ(R)`, and is induced by the Frobenius of `R` when `p = 0` in `R`.
 
 ## Building
 
@@ -102,7 +105,7 @@ lake exe cache get   # download prebuilt Mathlib
 lake build           # builds the library Witt_n
 ```
 
-The code does not compile against the Mathlib of December 2026.
+The code does not compile against the Mathlib of 18 December 2026.
 
 ## Development
 
